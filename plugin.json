@@ -1,0 +1,12 @@
+{
+  "name": "indian-history-clips",
+  "displayName": "Indian History Clips",
+  "version": "1.0.0",
+  "description": "Create 9:16 vertical animated cartoon shorts on Indian History with unlimited non-repeating ideas, English or Hinglish scripts, and a 3D painted world + 2D bean-head renderer.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Give me 10 fresh Indian History short ideas (no repeats)",
+    "Write an Indian History short script in Hinglish or English",
+    "Turn my Indian History voiceover into a finished 9:16 cartoon short"
+  ]
+}

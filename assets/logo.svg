@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <rect x="10" y="10" width="108" height="108" rx="24" fill="#1E162B" stroke="#F4A236" stroke-width="4"/>
+  <!-- Turban / Pagdi crown -->
+  <path d="M38 48 C38 30, 90 30, 90 48 Z" fill="#E86F2C" stroke="#1E162B" stroke-width="3"/>
+  <path d="M35 48 C48 40, 80 40, 93 48 C93 55, 35 55, 35 48 Z" fill="#F4A236" stroke="#1E162B" stroke-width="2.5"/>
+  <circle cx="64" cy="36" r="4.5" fill="#FFF3D6"/>
+  <!-- Bean head -->
+  <ellipse cx="64" cy="70" rx="22" ry="23" fill="#F5C79B" stroke="#2D1B3D" stroke-width="4"/>
+  <!-- Eyes -->
+  <circle cx="56" cy="67" r="3" fill="#2D1B3D"/>
+  <circle cx="72" cy="67" r="3" fill="#2D1B3D"/>
+  <!-- Mustache & smile -->
+  <path d="M53 76 Q64 72 75 76" fill="none" stroke="#2D1B3D" stroke-width="3" stroke-linecap="round"/>
+  <path d="M58 82 Q64 86 70 82" fill="none" stroke="#2D1B3D" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Play / Short badge -->
+  <polygon points="88,88 106,98 88,108" fill="#F4A236" stroke="#1E162B" stroke-width="2.5" stroke-linejoin="round"/>
+</svg>
