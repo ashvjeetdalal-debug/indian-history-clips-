@@ -13,10 +13,10 @@ Proven on **The Bridge That Fell for a Song**, a 67 s short about the 1831 Broug
 | `templates/bridge/` | The full source of the bridge short: world, characters, ink, lens blur, grade, story/camera |
 | `templates/audio/` | The synthesized sound: SFX, march music, the mix with ducking and loudness |
 | `templates/scripts/` | Stills, side-by-side sheets, shot merge and frame-by-frame QA helpers |
-| `references/STYLE_BIBLE.md` | The script and visual formula measured from 20 reference shorts |
+| `references/STYLE_BIBLE.md` | The script and visual formula measured from 20 reference shorts + 10 Ricks Clips study shorts |
 | `references/reports/` | Seven measured reports: motion, depth, textures, characters, lighting, outlines, grade |
-| `references/frames/` | 38 full-size reference frames (540x960) to compare your frames against |
-| `references/sheets/` | 20 contact sheets, one per reference short, 60 frames each (1,200 frames) |
+| `references/frames/` | 38 original reference frames (`short01`–`short20`) + 30 Ricks Clips keyframes (`ricks01`–`ricks10`) |
+| `references/sheets/` | 20 original contact sheets (`short01`–`short20`) + 10 Ricks Clips contact sheets (`ricks01`–`ricks10`) |
 
 ## Install
 1. Copy this folder to `~/.claude/skills/cartoon-3d-short/` (clone it there, or download the ZIP).

@@ -12,6 +12,8 @@ specific characters, props or shots.
 ## Reference material (private study only: never upload, publish or send any of it anywhere)
 - 20 reference shorts, 720x1280, 30 fps: `references/vids/NN_<id>.mp4` (01 = newest).
 - Contact sheets, each = 2 s = 60 frames: `references/measure/NN_<id>_sheets/sNN.jpg`.
+- **New Ricks Clips Reference Set (`ricks01`–`ricks10`)**:
+  - 10 contact sheets (`references/sheets/ricks01_sheet.jpg`–`ricks10_sheet.jpg`) + 30 full keyframes (`references/frames/ricks01_f1.jpg`–`ricks10_f3.jpg`) covering `53.4–71.3 s` shorts (including *How One Cart Stopped an Entire Army*, *The Instinct That Makes You Crash*, *The Prisoner Who Tunneled Into a Bank*, *Why Samurai Feared The Flying Thunder*, and 6 additional shorts).
 - Earlier summary: `references/STYLE_BIBLE.md`. Quick overview sheet: `references/refs_sheet.jpg`.
 - Extract frames yourself, e.g. `ffmpeg -v error -ss 12.4 -i references/vids/01_Mz72MuPgnGY.mp4 -frames:v 1 out.png`
   (use PNG for measurements; JPEG is fine for viewing). Crop/zoom with PIL (nearest-neighbour upscales for line widths).

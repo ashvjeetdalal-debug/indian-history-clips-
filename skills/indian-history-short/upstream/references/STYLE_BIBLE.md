@@ -42,3 +42,11 @@ Private study only. Videos: vids/ (720p, original EN audio), transcripts: tx/, p
 ## Effects
 - Muzzle fire, glow/aura bursts, sparkles on impact, splash sprites, speed lines, dust puffs, music notes, stars,
   light shafts; all flat 2D cartoon sprites composited into the 3D scene.
+
+## Ricks Clips Reference Study (10 New Shorts: `ricks01`–`ricks10`)
+- Added 10 contact sheets (`references/sheets/ricks01_sheet.jpg`–`ricks10_sheet.jpg`) and 30 keyframes (`references/frames/ricks01_f1.jpg`–`ricks10_f3.jpg`), `30 fps`, `53.4–71.3 s` (`720x1280` & `1080x1920`).
+- **Key upgrades extracted & implemented in `kit/engine/` & `kit/tools/`:**
+  - **Atmosphere & Weather (`main.js`)**: Instanced swaying grass (`addGrassPatch`), warm volumetric sunbeams (`addSunBeam`), campfire glow + rising smoke (`addCampfire`), diagonal rain streaks (`addRain`), and glowing projectile/ricochet paths (`addTrajectory`).
+  - **Surface Painters (`paint.js`)**: `sandstone`, `cobble`, `carpet`, `tentFabric`, and underground cutaway `strata` for tunnels/baolis.
+  - **Cast & 2D VFX (`roman.js`)**: `sit: true` seated pose, `sweat: true`, `alpha` ghosted flashback overlays, `fxShockwave` impact rings, `fxSpark` bursts, `fxShine` eye glints, and Indian historical outfits (`dhoti_kurta`, `rajput_king`, `maratha_armor`, `mughal_courtier`, `scholar_monk`, `british_officer`, `village_artisan`).
+  - **Word-Pop Captions (`captions.py` + `finish.sh`)**: Toggleable `CAPTIONS=1` bold white + thick black-outline 1–2 word pop-in captions synced to `work/words.json`.
