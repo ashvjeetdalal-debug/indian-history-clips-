@@ -601,3 +601,11 @@ Sky and fog (depth.md 6.5) rank next to #4 but are already specified there. Meta
 | `lighting/scripts/` | `lib.py`, `frames.py` (67 study frames), `run_pairs.py`, `run_auto.py`, `edges.py`, `contact.py`, `heads.py`, `heads_ours.py`, `glows.py`, `grade.py`, `sbs.py`, `model.py` (render-path model + solvers), `zooms.py`, `gridview.py` |
 | `lighting/` (data) | `pairs.csv`, `pairs_auto.csv`, `edges.csv`, `contact.csv`, `heads_auto.csv`, `heads_ours.csv`, `glows.csv`, `grade_ref_study.csv`, `grade_ref_all.csv`, `grade_ours.csv`, `sky.txt`, `sun_vs_cam.txt` |
 | `lighting/crops/` | `sbs_*.jpg` side-by-sides and `*_check.jpg` measurement overlays |
+
+## Ricks Clips 2fps Lighting & Atmosphere (`ricks01`–`ricks10`)
+- **Night / Dark Beat Share (`lum_mean < 0.28`)**: `0.0%` (`ricks06`) to `40.7%` (`ricks10` moonlit camp), with `ricks04` (`19.8%`) and `ricks08` (`17.6%` stormy explanation).
+- **Color Beat Shifts**: Stories shift smoothly from daylight -> warm sunset/golden hour -> deep night-blue for mystery/explanation beats (`ricks01`, `ricks08`, `ricks10`).
+- **Atmosphere Helpers Added (`kit/engine/main.js`)**:
+  - `addSunBeam` for dusty warm light shafts through fort arches/windows (`ricks07`, `ricks09`).
+  - `addCampfire` for flickering orange point light + rising smoke plumes (`ricks01`, `ricks10`).
+  - `addRain` for diagonal storm streaks (`ricks06`, `ricks08`).

@@ -976,3 +976,13 @@ export const skyAt = (p: { c: string[]; e: number[] }, el: number) => {
   return c.map((v) => Math.round(srgb(v) * 255));
 };
 ```
+
+## Ricks Clips 2fps Surface & Foliage Study (`ricks01`–`ricks10`)
+From `ricks01_2fps_sheet.jpg`–`ricks10_2fps_sheet.jpg`:
+- **3D Foliage**: Grounds are broken up with dense swaying 3D grass blades (`addGrassPatch` in `kit/engine/main.js`) over painted ground textures (`ricks07`, `ricks08`).
+- **New Procedural Painters (`kit/engine/paint.js`)**:
+  - `sandstone` for Indian fort walls/arches.
+  - `cobble` for courtyard paths (`ricks06`).
+  - `carpet` for ornate royal darbar rugs (`ricks10` tent interior).
+  - `tentFabric` for striped darbar tents/shamianas (`ricks10`).
+  - `strata` for underground tunnel/baoli cross-sections (`ricks09`).

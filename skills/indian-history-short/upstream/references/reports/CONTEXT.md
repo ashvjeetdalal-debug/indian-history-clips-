@@ -55,3 +55,12 @@ specific characters, props or shots.
      which file/function to change;
    - the top 5 changes ranked by visual impact.
 3. Final message: at most 200 words summary + the report path.
+
+## Ricks Clips 2fps Study (1,250 frames across ricks01–ricks10)
+- **Contact sheets (`references/sheets/ricks01_2fps_sheet.jpg` – `ricks10_2fps_sheet.jpg`)**: 10-column grids at `2 fps` (`0.5 s` per frame), `1,250` frames total across `53.4–71.3 s` shorts (`30 fps`).
+- **Measured Medians (caption band `60–76%` height masked)**:
+  - `lum_mean`: `0.479` (`0.303–0.540`), `lum_std`: `0.203`, `p2`: `0.121`, `p98`: `0.891`
+  - `sat_mean`: `0.292`, `sat_p90`: `0.541`
+  - `blur_top_mid_ratio`: `0.48` (background top-third ~2x softer than mid-frame subject)
+  - `ink_frac`: `0.60%` (`0.30%–2.46%`)
+  - `hold_pct` (`2 fps` delta < 0.04): `6.2%`, `move_pct`: `44.1%`

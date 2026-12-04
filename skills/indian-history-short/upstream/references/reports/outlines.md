@@ -622,3 +622,9 @@ export class InkPass extends Pass {
   }
 }
 ```
+
+## Ricks Clips 2fps Outline & Edge Density (`ricks01`–`ricks10`)
+- **Measured Dark-Edge Fraction (`ink_frac`, caption band masked)**: `0.30%` (`ricks06`) to `2.46%` (`ricks07` fortress/cart closeups), median **`0.60%`**.
+- **Engine Rule (`kit/engine/main.js`)**:
+  - Keep crisp `~2.5 px` ink outlines on 3D architectural geometry (`sandstone`, `cobble`, `wood`, `strata`) and `5 * u` plum-ink outlines on 2D character cards.
+  - Set `userData.ndSkip = true` on `addGrassPatch`, `addSunBeam`, `addCampfire` flame/smoke, `addRain`, and `addTrajectory` so atmospheric FX never get black ink borders.

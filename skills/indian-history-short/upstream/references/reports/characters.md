@@ -726,3 +726,9 @@ Everything is under `references/characters/`.
 - `heads.py`, `heads2.py` (contour model, ray widths, inner/outer fits)
 - `angle_sheet.py`, `bodycrops.py`, `torso_profile.py`
 - `ours_grid.py`, `ours_measure.py`, `compare_sheets.py`
+
+## Ricks Clips 2fps Character, Pose & VFX Study (`ricks01`–`ricks10`)
+From `ricks01_2fps_sheet.jpg`–`ricks10_2fps_sheet.jpg`:
+- **Poses & Staging**: Characters sit on beds/ledges/thrones (`sit: true` in `roman.js`, seen in `ricks09`), crouch/lie prone (`ricks01`), and layer in depth with `alpha: 0.35–0.55` for ghosted flashback/crowd overlays (`ricks07`, `ricks09`).
+- **Expressive Overlays**: Temple sweat drops (`sweat: true`), wide-eyed panic/teeth-grit, `fxShockwave` impact rings + detached flying headgear (`ricks07`), `fxSpark` bursts (`ricks01`, `ricks06`), and `fxShine` eye glints (`ricks06`).
+- **Indian Cast Presets (`kit/engine/roman.js`)**: `dhoti_kurta`, `rajput_king`, `maratha_armor`, `mughal_courtier`, `scholar_monk`, `british_officer`, `village_artisan` with `turban`, `crown`, and `tilak`.

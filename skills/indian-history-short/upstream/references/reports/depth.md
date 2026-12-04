@@ -554,3 +554,9 @@ Also raise `farFade` to about 600, so far outlines haze out instead of vanishing
 - Golden-hour reference n = 3.
 - Bloom calibration is a CPU port of the shader. Verify on one emissive still.
 - Nothing was rendered and nothing under `your Remotion project` was edited.
+
+## Ricks Clips 2fps Depth & Blur Analysis (`ricks01`–`ricks10`)
+- **Top-third vs Mid-frame Sharpness Ratio (`blur_top_mid_ratio`)**: ranges `0.07` (`ricks10` night camp) to `0.81` (`ricks02`), median **`0.48`** (~2x softer detail in background skies/hills than mid-frame subjects).
+- **Observed Pattern**:
+  - Close-ups and doorway/tent two-shots (`ricks01`, `ricks07`, `ricks09`, `ricks10`) isolate the character eyes while blurring background hills/forts (`cInf 8–14 px`).
+  - Wide establishing shots and underground cutaway cross-sections (`ricks08`, `ricks09`) keep deep focus so the full environment reads cleanly.

@@ -378,3 +378,21 @@ Measure these on the final graded frame. The reference numbers are final-frame v
 3. **Replace black materials with coloured darks** (L* 16-22, hex above) and thin the ink to 2-2.6 %. This removes our biggest remaining tonal gap: non-ink p5 0.07 against 0.23.
 4. **Raise albedo chroma and lightness** to the per-hue targets (red #e85648, green #7fbc4e, wood #e3b684), and saturate the day sky toward #5997e2 at the top (6.2, 5D).
 5. **Golden-specific:** violet sky top #6a4f8c with peach horizon, violet shadow fill and red/rose accents. Then re-fit the grade (5C) so golden stops needing the strong blue tint.
+
+## Ricks Clips 2fps Measured Color & Grade (`ricks01`–`ricks10`)
+Measured over `1,250` `2 fps` frames (caption band `60–76%` masked):
+
+| Clip | Frames | lum_mean | lum_std | p2 | p98 | sat_mean | sat_p90 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `ricks01` | 142 | 0.540 | 0.194 | 0.137 | 0.884 | 0.282 | 0.504 |
+| `ricks02` | 107 | 0.503 | 0.221 | 0.117 | 0.855 | 0.592 | 0.804 |
+| `ricks03` | 128 | 0.472 | 0.203 | 0.078 | 0.824 | 0.265 | 0.528 |
+| `ricks04` | 126 | 0.390 | 0.226 | 0.090 | 0.934 | 0.422 | 0.728 |
+| `ricks05` | 128 | 0.508 | 0.198 | 0.125 | 0.880 | 0.300 | 0.591 |
+| `ricks06` | 137 | 0.511 | 0.204 | 0.141 | 0.898 | 0.235 | 0.500 |
+| `ricks07` | 134 | 0.437 | 0.197 | 0.090 | 0.928 | 0.391 | 0.717 |
+| `ricks08` | 119 | 0.451 | 0.202 | 0.133 | 0.874 | 0.269 | 0.553 |
+| `ricks09` | 111 | 0.485 | 0.217 | 0.137 | 0.964 | 0.284 | 0.527 |
+| `ricks10` | 118 | 0.303 | 0.167 | 0.118 | 0.919 | 0.361 | 0.529 |
+
+- **Takeaway**: Maintain `lum_mean` ~`0.44–0.54` in day/interior scenes, `p2` `0.08–0.14` (deep blacks), `p98` `0.85–0.96` (bright highlights), and `sat_p90` `0.50–0.80` so hero props/outfits pop against natural backgrounds.

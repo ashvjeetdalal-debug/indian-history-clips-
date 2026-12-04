@@ -433,3 +433,10 @@ Next in line:
   - the cue windows for the extras;
   - the loll staggering;
   - keeping 2 steps/s as Option B.
+
+## Ricks Clips 2fps Motion & Pacing Study (`ricks01`–`ricks10`)
+Measured across `0.5 s` (`2 fps`) frame steps:
+- **Static Holds (`delta < 0.04`)**: `0.0%–15.6%` (median **`6.2%`**) — almost every `0.5 s` interval has visible camera creep, actor idle/gesture, or secondary motion.
+- **Smooth Glides (`0.04 <= delta < 0.14`)**: `36.4%–76.1%` (median **`44.1%`**).
+- **Beat Transitions (`delta >= 0.14`)**: `19–80` visual beats per `53–71 s` short (~1 beat every `0.9–1.5 s`).
+- **Signature Camera Moves Observed**: Low-angle rolling prop POV (`ricks10`), scope/window fly-throughs (`ricks01`), underground cutaway pans (`ricks09`), and 7-frame impact kicks paired with `fxShockwave` (`ricks07`).
