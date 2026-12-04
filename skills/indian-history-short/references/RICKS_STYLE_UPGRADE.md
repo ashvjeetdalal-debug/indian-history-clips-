@@ -11,12 +11,14 @@ Derived from inspecting the 10 reference shorts (`50–67 s`, `30 fps`, `9:16`),
 - **Extreme Mechanical Prop Close-Up**: Tight `FOV 32–36` shot on a rocket rack, lock, seal, or trapdoor with `addTrajectory` showing the projectile/ricochet path + `fxSpark`.
 - **Impact Gag Beat**: Combine `fxShockwave` + `headTilt` / flying headgear card (`helmetCard` or detached turban) + 7-frame camera kick.
 
-## 2. New Engine Helpers (`kit/engine/main.js`)
+## 2. New Engine Helpers (`kit/engine/main.js` & `motion.js`)
 - `addGrassPatch(parent, { x, y, z, w, d, count, h, seed, col })` — call `.update(f)` in `worldState`.
 - `addSunBeam(parent, { x, y, z, rTop, rBot, h, rx, rz, color, opacity })` — warm volumetric light shaft through fort arches/windows.
 - `addCampfire(parent, { x, y, z, intensity })` — warm flickering `PointLight` + flame + rising smoke puffs; call `.update(f)`.
 - `addRain(parent, { x, y, z, w, h, d, count, speed })` — diagonal rain streaks; call `.update(f)`.
 - `addTrajectory(parent, pts, { color, radius, opacity })` — glowing projectile/ricochet beam.
+- `scope: true` in `camAt(f)` / `worldAt(f)` — circular spyglass/telescope vignette + crosshair.
+- `impactKick(f0, amp)`, `flashAt(f, f0, dur)`, `crowdMarch(f, f0, count, opts)` in `motion.js`.
 
 ## 3. New Procedural Textures (`kit/engine/paint.js`)
 - `sandstone(seed, hue, sat, lig)` — red/ochre Indian fort stone masonry.
@@ -24,6 +26,8 @@ Derived from inspecting the 10 reference shorts (`50–67 s`, `30 fps`, `9:16`),
 - `carpet(seed, bg, accent)` — ornate royal darbar rug with gold border & medallion.
 - `tentFabric(seed, c1, c2)` — striped darbar tent / shamiana fabric.
 - `strata(seed)` — underground cutaway soil & rock layers.
+- `parchmentDoc(seed, title, subtitle)` — royal farman / vintage headline card.
+- `mapTable(seed, label)` — overhead painted kingdom/campaign map.
 
 ## 4. Indian Cast, Poses & VFX Cards (`kit/engine/roman.js`)
 - **Outfits (`OUTFITS`)**: `dhoti_kurta`, `rajput_king`, `maratha_armor`, `mughal_courtier`, `scholar_monk`, `british_officer`, `village_artisan`.

@@ -38,7 +38,7 @@ Otherwise use `ask_question` (or plain text if unavailable) to ask:
 2. **"Which script language do you want?"** (skip only if they already stated it or already have voiceover)
    - **Hinglish** (Natural spoken Hinglish for narration)
    - **English** (Crisp spoken English)
-3. Also confirm target length if not stated (default **20–30 s**; **45–60 s** allowed).
+3. Also confirm target length if not stated (default **50–65 s** matching the reference pacing; **20–30 s** also allowed).
 
 ---
 
@@ -73,7 +73,7 @@ As soon as the user picks an idea (or gives their own topic):
    ```
 2. If the user hasn't picked **English** or **Hinglish** yet, ask them with `ask_question` before writing.
 
-### Script Structure (20 s ≈ 75 words, 30 s ≈ 110 words, 60 s ≈ 220 words; ~3.7 words/s)
+### Script Structure (50–65 s ≈ 185–240 words default; 20 s ≈ 75 words, 30 s ≈ 110 words; ~3.7 words/s, no intro/outro)
 1. **Hook** (sentence 1, no setup): the absurd/surprising historical fact.
 2. **Setting** (1–2 lines): when, where in India, who, one concrete visual detail.
 3. **Escalation** (2–4 beats, each bigger): rivals mock or underestimate; include one dry exaggeration joke.
@@ -112,7 +112,7 @@ One row per shot: frames, words, Indian historical setting, light, camera move, 
 
 ### 4.3 World (`web/main.js`)
 Keep the engine sections: toon materials, ink contract, `add`/`tbox`, sky, lights, cards, render targets/post, `applyLight`, `drawActors`, `swapForNd`, `renderFrame`, plus the atmosphere helpers (`addGrassPatch`, `addSunBeam`, `addCampfire`, `addRain`, `addTrajectory`). Replace the example world between `// ---------- world ----------` and `// ---------- cards ----------`, plus the story parts of `worldState()`.
-- Build Indian historical architecture from primitives with painted canvas textures (`paint.js`: `planks`, `beam`, `rotten`, `stone`, `mossy`, `grass`, `dirt`, `plaster`, `roof`, `marble`, `banner`, `helmetInside`, `radial` — plus **`sandstone`, `cobble`, `carpet`, `tentFabric`, `strata`** for fort walls, courtyards, royal darbar tents, and underground tunnel cutaways). Write new painters in the same flat-with-dark-seams style.
+- Build Indian historical architecture from primitives with painted canvas textures (`paint.js`: `planks`, `beam`, `rotten`, `stone`, `mossy`, `grass`, `dirt`, `plaster`, `roof`, `marble`, `banner`, `helmetInside`, `radial` — plus **`sandstone`, `cobble`, `carpet`, `tentFabric`, `strata`, `parchmentDoc`, `mapTable`** for fort walls, courtyards, royal darbar tents, underground tunnel cutaways, royal farmans, and overhead campaign maps). Write new painters in the same flat-with-dark-seams style.
 - Use `tbox` for constant texel density, a 2-step toon gradient, and fog = horizon colour.
 - Background: hills (half-buried spheres), mountains (cones + snow caps), banyan/cypress/pine/palm trees, distant forts/houses, painted cloud billboards, and `addGrassPatch` / `addCampfire` / `addSunBeam` / `addRain` where the story calls for them.
 - Set pieces (collapses, falls, doors, trapdoors) are pivoted groups driven by `0..1` progress from `worldAt(f)`, with eased and staggered parts.
@@ -130,9 +130,9 @@ Keep the engine sections: toon materials, ink contract, `add`/`tbox`, sky, light
 - A detached part (e.g. a lifted helmet/turban/crown) is its own card, aligned with `headCenter(seed)`: `y = DECK + (partY − hc) × 0.00225`.
 
 ### 4.5 Motion: smooth and alive (`web/motion.js`)
-- **Cameras**: `camFromKeys(keys, f, {kicks})`. Use smootherstep glides (`18–45 f`), `easeOut` for reveals and whips, and `path` via-points (Catmull-Rom) for curved moves. Every hold creeps and nothing is static for `4+` frames. Use `3–5°` rolls on drama and `7-frame` flip-shakes on impacts.
-- **Continuity**: prefer continuous moves (pull back from a close-up into the wide, rack focus, crane through the courtyard, push into an object). Hard cut only on place or time jumps, with a `6-frame` white flash.
-- **Characters never freeze**: apply `idle(f, seed)` to every card, `blinkAt` blinks, and head bobs on stressed words.
+- **Cameras**: `camFromKeys(keys, f, {kicks})` with `impactKick(f0, amp)` for 7-frame impact shakes and `flashAt(f, f0, dur)` for `4–6` frame transition flashes. Use `scope: true` on `camAt(f)`/`worldAt(f)` for circular spyglass/telescope POVs. Use smootherstep glides (`18–45 f`), `easeOut` for reveals and whips, and `path` via-points (Catmull-Rom) for curved moves. Every hold creeps and nothing is static for `4+` frames (`~0.9–1.5 s` per visual beat). Use `3–5°` rolls on drama.
+- **Continuity**: prefer continuous moves (pull back from a close-up into the wide, rack focus, crane through the courtyard, push into an object). Hard cut only on place or time jumps, with a `6-frame` white flash (`flashAt`).
+- **Characters never freeze**: apply `idle(f, seed)` to every card, `blinkAt` blinks, `crowdMarch(...)` for staggered marching Indian armies/courtiers, and head bobs on stressed words.
 - **Actions**: anticipation → `back` overshoot → `spring` settle. A stamp is a 2-frame dip + dust puff + kick. Laughs are an alternating tilt + bob.
 - **Secondary motion**: banner cloth waves, leaves/dust/drips/smoke/sparks/Zzz effect cards, flowing river water. Something always moves.
 - **Walks**: `walk()` gives distance + step phase. Feet planted, bob `3–7 %`.

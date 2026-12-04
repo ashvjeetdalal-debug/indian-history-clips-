@@ -216,3 +216,31 @@ export function strata(seed = 15) {
   }
   return c;
 }
+/** vintage parchment / royal farman / newspaper headline card */
+export function parchmentDoc(seed = 16, title = 'ROYAL DECREE', subtitle = 'FORT COMMAND') {
+  const [c, g] = cv(512, 640), r = rng(seed);
+  g.fillStyle = '#ead9b3'; g.fillRect(0, 0, 512, 640);
+  for (let i = 0; i < 180; i++) { g.fillStyle = `rgba(140,105,60,${0.05 + r() * 0.08})`; g.beginPath(); g.ellipse(r() * 512, r() * 640, 8 + r() * 28, 4 + r() * 14, r() * 3, 0, 7); g.fill(); }
+  g.strokeStyle = '#3d2817'; g.lineWidth = 10; g.strokeRect(18, 18, 476, 604);
+  g.lineWidth = 3; g.strokeRect(30, 30, 452, 580);
+  g.fillStyle = '#24170e'; g.textAlign = 'center'; g.font = 'bold 42px DejaVu Serif, serif';
+  g.fillText(title, 256, 95);
+  g.fillRect(46, 118, 420, 5);
+  g.font = 'bold 26px DejaVu Serif, serif'; g.fillStyle = '#8e1b22';
+  g.fillText(subtitle, 256, 155);
+  g.fillStyle = '#cbb78b'; g.fillRect(66, 182, 380, 175); g.strokeRect(66, 182, 380, 175);
+  g.fillStyle = '#3d2817';
+  for (let y = 395; y < 580; y += 26) g.fillRect(54, y, 340 + r() * 64, 10);
+  return c;
+}
+/** overhead painted kingdom / campaign map table */
+export function mapTable(seed = 17, label = 'DECCAN') {
+  const [c, g] = cv(512, 512), r = rng(seed);
+  g.fillStyle = '#dfc896'; g.fillRect(0, 0, 512, 512);
+  g.fillStyle = '#c89b54'; g.beginPath(); g.moveTo(80, 60); g.lineTo(420, 90); g.lineTo(440, 290); g.lineTo(256, 460); g.lineTo(95, 280); g.closePath(); g.fill();
+  g.strokeStyle = '#6e1c1c'; g.lineWidth = 6; g.stroke();
+  g.strokeStyle = '#4a7fa3'; g.lineWidth = 10; g.beginPath(); g.moveTo(60, 200); g.bezierCurveTo(180, 220, 300, 160, 460, 230); g.stroke();
+  for (let i = 0; i < 6; i++) { g.fillStyle = i % 2 ? '#d0312d' : '#1b2a4a'; g.beginPath(); g.arc(140 + r() * 230, 130 + r() * 230, 9, 0, 7); g.fill(); }
+  g.fillStyle = '#24170e'; g.font = 'bold 34px DejaVu Serif, serif'; g.textAlign = 'center'; g.fillText(label, 256, 330);
+  return c;
+}

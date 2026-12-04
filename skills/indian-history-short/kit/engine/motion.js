@@ -47,3 +47,21 @@ export const blinkAt = (f, seed) => { const per = 38 + (seed * 17) % 31, ph = (f
 export const walk = (f, f0, speed = 1.1, stride = 0.8) => { const t = Math.max(0, f - f0) / 30; return { dist: t * speed, phase: (t * speed / (2 * stride)) % 1 }; };
 /** Round values used in card keys so canvas redraws happen only when the pose visibly changes. */
 export const q = (x, n = 2) => Math.round(x * 10 ** n) / 10 ** n;
+/** 7-frame damped camera impact kick helper for camFromKeys({ kicks: [impactKick(f0, 0.14)] }). */
+export const impactKick = (f0, amp = 0.14) => ({ f: f0, a: amp });
+/** 4-6 frame white transition flash (returns 0..1 intensity for inkU.flash / W_.flash). */
+export const flashAt = (f, f0, dur = 6) => { const d = f - f0; return d >= 0 && d < dur ? Math.sin(Math.PI * (d + 0.5) / dur) : 0; };
+/** Staggered marching crowd/army positions [{ x, y, z, step, seed, bob, tilt, headTilt, blink }]. */
+export const crowdMarch = (f, f0, count = 6, { x0 = -2.2, z0 = 0, dx = 0.85, dz = -1.1, speed = 1.1, y = 0, seed0 = 10 } = {}) => {
+  const out = [];
+  for (let i = 0; i < count; i++) {
+    const w = walk(f, f0 + (i % 3) * 2, speed);
+    const id = idle(f, seed0 + i);
+    out.push({
+      x: x0 + (i % 3) * dx, y, z: z0 + Math.floor(i / 3) * dz + w.dist,
+      step: w.phase, seed: seed0 + i, blink: blinkAt(f, seed0 + i),
+      bob: id.bob + 0.04 * Math.abs(Math.sin(w.phase * Math.PI * 2)), tilt: id.tilt, headTilt: id.headTilt,
+    });
+  }
+  return out;
+};
