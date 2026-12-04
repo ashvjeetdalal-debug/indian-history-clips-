@@ -111,20 +111,19 @@ One row per shot: frames, words, Indian historical setting, light, camera move, 
 - Twist line gets a sting (music stops, low hit, push-in with roll).
 
 ### 4.3 World (`web/main.js`)
-Keep the engine sections: toon materials, ink contract, `add`/`tbox`, sky, lights, cards, render targets/post, `applyLight`, `drawActors`, `swapForNd`, `renderFrame`. Replace the example world between `// ---------- world ----------` and `// ---------- cards ----------`, plus the story parts of `worldState()`.
-- Build Indian historical architecture from primitives with painted canvas textures (`paint.js`: planks, beams, rotten wood, stone, moss/ivy, grass, dirt, plaster, roof tiles, marble, banners, carved text — plus sandstone/laterite fort walls, stepped ghats, temple/palace pillars, domes/chhatris). Write new painters in the same flat-with-dark-seams style.
+Keep the engine sections: toon materials, ink contract, `add`/`tbox`, sky, lights, cards, render targets/post, `applyLight`, `drawActors`, `swapForNd`, `renderFrame`, plus the atmosphere helpers (`addGrassPatch`, `addSunBeam`, `addCampfire`, `addRain`, `addTrajectory`). Replace the example world between `// ---------- world ----------` and `// ---------- cards ----------`, plus the story parts of `worldState()`.
+- Build Indian historical architecture from primitives with painted canvas textures (`paint.js`: `planks`, `beam`, `rotten`, `stone`, `mossy`, `grass`, `dirt`, `plaster`, `roof`, `marble`, `banner`, `helmetInside`, `radial` — plus **`sandstone`, `cobble`, `carpet`, `tentFabric`, `strata`** for fort walls, courtyards, royal darbar tents, and underground tunnel cutaways). Write new painters in the same flat-with-dark-seams style.
 - Use `tbox` for constant texel density, a 2-step toon gradient, and fog = horizon colour.
-- Background: hills (half-buried spheres), mountains (cones + snow caps), banyan/cypress/pine/palm trees, distant forts/houses, painted cloud billboards.
+- Background: hills (half-buried spheres), mountains (cones + snow caps), banyan/cypress/pine/palm trees, distant forts/houses, painted cloud billboards, and `addGrassPatch` / `addCampfire` / `addSunBeam` / `addRain` where the story calls for them.
 - Set pieces (collapses, falls, doors, trapdoors) are pivoted groups driven by `0..1` progress from `worldAt(f)`, with eased and staggered parts.
 - Curved diegetic text (inscriptions, royal seals, signs) uses planar UVs. Check it isn't mirrored.
 
 ### 4.4 Cast (`web/roman.js` → `web/toon.js`)
 - `romanFront(p, outfitKey, opts)` draws on a `600x1000` design canvas with soles at `y=975`. The card is `2.25 m` tall, so `1 unit = 0.00225 m`.
-- Extend `OUTFITS` and headgear/props in the same style for Indian historical characters:
-  - Outfits: dhoti-kurta, angavastram, royal sherwani/achkan, Maratha/Rajput armor & shield, sari, Mughal/court robe, colonial-era uniform/coat, monk/scholar robe.
-  - Headgear & props: pagdi/safa/turban, mukut/crown, topi, tilak, mustache styles, talwar/spear/dhal, palm-leaf manuscript, brass telescope, Mysore rocket tube, coin pouch.
+- Use or extend the built-in Indian historical `OUTFITS` (`dhoti_kurta`, `rajput_king`, `maratha_armor`, `mughal_courtier`, `scholar_monk`, `british_officer`, `village_artisan`) plus `turban` (pagdi/safa), `crown` (mukut), `tilak`, `sit: true` (seated on throne/bed/ledge), `sweat: true`, and `alpha` (ghosted flashback/crowd overlays in `actorsAt`).
 - Arm poses: `hang, spear, point, up, wave, hip, belly, temple (+swirl), lift, reach (+lift), cheek, shield, cross, thumb`.
 - Expressions: the `toon.ts` `FACE` set plus `snore, stubborn, squint`. Extend `FACE` for more.
+- VFX cards: `fxZ`, `fxLeaf`, `fxDust`, `fxDrip`, `fxWood`, plus **`fxShockwave`**, **`fxSpark`**, and **`fxShine`**.
 - Rebuild after edits with `cat web/toonbase.js web/roman.js > web/toon.js` (or concatenate via Node/Python on Windows). Render a character test sheet before using new designs.
 - Billboards turn on yaw only, get a contact blob and an alpha-tested shadow, and are never inked by the world pass.
 - Build card keys from `q()`-rounded values (so the canvas redraws only on visible change).
@@ -157,7 +156,8 @@ Rewrite the cue table for the story; the synths stay. `audio.py` writes only ste
 
 ### 4.8 Render + finish
 - Run `node render.mjs frames "0-<N-1>"` in the background (`RESUME=1` continues after an interruption). Don't run heavy Python at the same time on small machines.
-- Run `bash finish.sh "<Title>"`. It applies one linear gain to about `−14 LUFS` plus a `−1 dBFS` peak limiter, encodes H.264 CRF 17 + AAC, runs freeze/black and loudness QA, and writes `out/qa_sheet.jpg`. Look at the sheet — frozen spans `≥0.4 s` or black frames need a fix.
+- Run `bash finish.sh "<Title>"` (or `CAPTIONS=1 bash finish.sh "<Title>"` for Ricks-style bold word-pop captions via `captions.py`). It applies one linear gain to about `−14 LUFS` plus a `−1 dBFS` peak limiter, encodes H.264 CRF 17 + AAC, runs freeze/black and loudness QA, and writes `out/qa_sheet.jpg`. Look at the sheet — frozen spans `≥0.4 s` or black frames need a fix.
+- See `references/RICKS_STYLE_UPGRADE.md` for reference-derived shot recipes (low-angle prop POV, cutaway tunnels, ghosted flashbacks, shockwaves).
 - Update topic status:
   ```bash
   python "<plugin_root>/tools/topics.py" update --id "<topic-id>" --status "rendered"

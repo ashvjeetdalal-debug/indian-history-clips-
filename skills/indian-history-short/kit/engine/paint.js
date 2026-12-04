@@ -152,3 +152,67 @@ export function radial(col = '0,0,0', a = 0.55) {
   gr.addColorStop(0, `rgba(${col},${a})`); gr.addColorStop(0.55, `rgba(${col},${a * 0.6})`); gr.addColorStop(1, `rgba(${col},0)`);
   g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return c;
 }
+/** Indian fort sandstone masonry (red/ochre/pinkish blocks with warm mortar) */
+export function sandstone(seed = 11, hue = 22, sat = 48, lig = 54, bw = 128, bh = 64) {
+  const [c, g] = cv(512, 512), r = rng(seed);
+  g.fillStyle = hsl(hue - 4, 28, lig - 18); g.fillRect(0, 0, 512, 512);
+  for (let row = 0; row < 512 / bh; row++) for (let col = -1; col < 512 / bw + 1; col++) {
+    const x = col * bw + (row % 2) * bw / 2, y = row * bh, L = lig - 7 + r() * 14;
+    g.fillStyle = hsl(hue + r() * 8 - 4, sat + r() * 10 - 5, L);
+    g.beginPath(); g.roundRect(x + 3, y + 3, bw - 6, bh - 6, 5); g.fill();
+    g.fillStyle = hsl(hue + 6, sat, L + 9, 0.55); g.fillRect(x + 6, y + 5, bw - 14, 5);
+    g.fillStyle = hsl(hue - 6, sat, L - 12, 0.5); g.fillRect(x + 6, y + bh - 10, bw - 12, 5);
+    for (let k = 0; k < 5; k++) { g.fillStyle = hsl(hue, sat, L - 9 - r() * 8, 0.45); g.beginPath(); g.ellipse(x + r() * bw, y + r() * bh, 2 + r() * 6, 1.5 + r() * 3, 0, 0, 7); g.fill(); }
+  }
+  return c;
+}
+/** cobblestone courtyard / palace road */
+export function cobble(seed = 12) {
+  const [c, g] = cv(512, 512), r = rng(seed);
+  g.fillStyle = '#3b352d'; g.fillRect(0, 0, 512, 512);
+  const bw = 64, bh = 42;
+  for (let row = 0; row < 512 / bh + 1; row++) for (let col = -1; col < 512 / bw + 1; col++) {
+    const x = col * bw + (row % 2) * bw / 2 + (r() - 0.5) * 4, y = row * bh + (r() - 0.5) * 3;
+    const L = 52 + r() * 16;
+    g.fillStyle = hsl(32 + r() * 10, 14, L);
+    g.beginPath(); g.roundRect(x + 3, y + 3, bw - 7, bh - 7, 10); g.fill();
+    g.fillStyle = hsl(35, 16, L + 9, 0.45); g.fillRect(x + 8, y + 5, bw - 18, 4);
+  }
+  return c;
+}
+/** ornate royal darbar carpet / rug with gold border and central medallion */
+export function carpet(seed = 13, bg = '#8e1b22', accent = '#e8b84a') {
+  const [c, g] = cv(512, 512), r = rng(seed);
+  g.fillStyle = bg; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 200; i++) { g.fillStyle = 'rgba(0,0,0,0.08)'; g.fillRect(r() * 512, r() * 512, 6, 2); }
+  g.strokeStyle = accent; g.lineWidth = 14; g.strokeRect(20, 20, 472, 472);
+  g.strokeStyle = '#1b2a4a'; g.lineWidth = 8; g.strokeRect(38, 38, 436, 436);
+  g.strokeStyle = accent; g.lineWidth = 4; g.strokeRect(52, 52, 408, 408);
+  g.fillStyle = '#1b2a4a'; g.beginPath(); g.ellipse(256, 256, 95, 130, 0, 0, 7); g.fill();
+  g.strokeStyle = accent; g.lineWidth = 6; g.stroke();
+  g.fillStyle = accent;
+  for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; g.beginPath(); g.ellipse(256 + Math.cos(a) * 44, 256 + Math.sin(a) * 60, 14, 7, a, 0, 7); g.fill(); }
+  g.fillStyle = bg; g.beginPath(); g.arc(256, 256, 22, 0, 7); g.fill(); g.stroke();
+  return c;
+}
+/** striped royal darbar tent / shamiana fabric */
+export function tentFabric(seed = 14, c1 = '#efe5cf', c2 = '#a82828') {
+  const [c, g] = cv(512, 512), r = rng(seed);
+  g.fillStyle = c1; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 8; i++) if (i % 2 === 1) { g.fillStyle = c2; g.fillRect(i * 64, 0, 64, 512); }
+  g.fillStyle = 'rgba(0,0,0,0.06)';
+  for (let i = 0; i < 40; i++) g.fillRect(0, r() * 512, 512, 3);
+  g.fillStyle = '#d9a845'; g.fillRect(0, 472, 512, 16);
+  return c;
+}
+/** underground cutaway soil & rock strata for secret tunnels / baolis */
+export function strata(seed = 15) {
+  const [c, g] = cv(512, 512), r = rng(seed);
+  const bands = [[0, 70, '#789b48'], [70, 140, '#8c5f38'], [140, 260, '#a67449'], [260, 380, '#7a5233'], [380, 512, '#5a4332']];
+  for (const [y0, y1, col] of bands) {
+    g.fillStyle = col; g.fillRect(0, y0, 512, y1 - y0);
+    g.fillStyle = 'rgba(0,0,0,0.18)'; g.fillRect(0, y0, 512, 4);
+    for (let i = 0; i < 45; i++) { g.fillStyle = 'rgba(30,20,12,0.28)'; g.beginPath(); g.ellipse(r() * 512, y0 + r() * (y1 - y0), 4 + r() * 14, 2 + r() * 6, r() * 2, 0, 7); g.fill(); }
+  }
+  return c;
+}

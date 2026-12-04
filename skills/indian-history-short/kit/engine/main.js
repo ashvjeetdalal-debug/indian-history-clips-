@@ -68,6 +68,85 @@ const tbox = (w, h, d, t = 2) => {
   return g;
 };
 
+// ---------- atmosphere & FX helpers (Ricks-style upgrades) ----------
+const addGrassPatch = (parent, { x = 0, y = 0, z = 0, w = 10, d = 10, count = 450, h = 0.55, seed = 101, col = '#4f8a36' } = {}) => {
+  const r = paint.rng(seed), geo = new THREE.ConeGeometry(0.06, h, 3); geo.translate(0, h * 0.5, 0);
+  const mat = new THREE.MeshToonMaterial({ color: col, gradientMap: grad2 });
+  const mesh = new THREE.InstancedMesh(geo, mat, count); mesh.receiveShadow = true; mesh.userData.ndSkip = true;
+  const dummy = new THREE.Object3D(), pts = [];
+  for (let i = 0; i < count; i++) {
+    const px = x + (r() - 0.5) * w, pz = z + (r() - 0.5) * d, ry = r() * Math.PI * 2, sc = 0.7 + r() * 0.7, ph = r() * 6.28;
+    pts.push([px, y, pz, ry, sc, ph]);
+    dummy.position.set(px, y, pz); dummy.rotation.set(0, ry, 0); dummy.scale.setScalar(sc); dummy.updateMatrix();
+    mesh.setMatrixAt(i, dummy.matrix);
+  }
+  parent.add(mesh);
+  return {
+    mesh,
+    update(f) {
+      for (let i = 0; i < count; i++) {
+        const [px, py, pz, ry, sc, ph] = pts[i];
+        dummy.position.set(px, py, pz); dummy.rotation.set(Math.sin(f * 0.08 + ph) * 0.14, ry, Math.cos(f * 0.06 + ph) * 0.08);
+        dummy.scale.setScalar(sc); dummy.updateMatrix(); mesh.setMatrixAt(i, dummy.matrix);
+      }
+      mesh.instanceMatrix.needsUpdate = true;
+    },
+  };
+};
+const addSunBeam = (parent, { x = 0, y = 4, z = 0, rTop = 0.6, rBot = 2.4, h = 9, rx: rxx = 0, rz = -0.35, color = '#fff2c2', opacity = 0.14 } = {}) => {
+  const geo = new THREE.CylinderGeometry(rTop, rBot, h, 16, 1, true);
+  const mat = new THREE.MeshBasicMaterial({ color, transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+  const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.rotation.set(rxx, 0, rz); m.userData.ndSkip = true; parent.add(m); return m;
+};
+const addCampfire = (parent, { x = 0, y = 0, z = 0, intensity = 6 } = {}) => {
+  const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g);
+  const light = new THREE.PointLight('#ff8a2a', intensity, 18, 1.5); light.position.set(0, 0.8, 0); g.add(light);
+  const flame = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.9, 7), new THREE.MeshBasicMaterial({ color: '#ffae38' }));
+  flame.position.y = 0.45; flame.userData.ndSkip = true; g.add(flame);
+  const smokes = [];
+  for (let i = 0; i < 6; i++) {
+    const sm = new THREE.Mesh(new THREE.SphereGeometry(0.28, 8, 8), new THREE.MeshBasicMaterial({ color: '#c8c4bc', transparent: true, opacity: 0.25, depthWrite: false }));
+    sm.userData.ndSkip = true; g.add(sm); smokes.push(sm);
+  }
+  return {
+    group: g, light,
+    update(f) {
+      light.intensity = intensity * (0.85 + 0.15 * Math.sin(f * 0.45) * Math.cos(f * 0.27));
+      flame.scale.set(1 + 0.1 * Math.sin(f * 0.6), 0.9 + 0.2 * Math.sin(f * 0.5), 1);
+      smokes.forEach((sm, i) => {
+        const k = ((f / 75) + i / smokes.length) % 1;
+        sm.position.set(Math.sin(k * 5 + i) * 0.25, 0.9 + k * 3.8, Math.cos(k * 4 + i) * 0.15);
+        sm.scale.setScalar(0.6 + k * 1.8); sm.material.opacity = (1 - k) * 0.26;
+      });
+    },
+  };
+};
+const addRain = (parent, { x = 0, y = 5, z = 0, w = 24, h = 14, d = 24, count = 350, speed = 0.55 } = {}) => {
+  const r = paint.rng(404), geo = new THREE.BoxGeometry(0.025, 0.95, 0.025);
+  const mat = new THREE.MeshBasicMaterial({ color: '#c8e4ff', transparent: true, opacity: 0.45, depthWrite: false });
+  const mesh = new THREE.InstancedMesh(geo, mat, count); mesh.userData.ndSkip = true;
+  const dummy = new THREE.Object3D(), drops = [];
+  for (let i = 0; i < count; i++) drops.push([x + (r() - 0.5) * w, r() * h, z + (r() - 0.5) * d]);
+  parent.add(mesh);
+  return {
+    mesh,
+    update(f) {
+      for (let i = 0; i < count; i++) {
+        const [px, py, pz] = drops[i], curY = y + h * 0.5 - ((py + f * speed) % h);
+        dummy.position.set(px + (curY * -0.06), curY, pz); dummy.rotation.set(0, 0, -0.14); dummy.updateMatrix();
+        mesh.setMatrixAt(i, dummy.matrix);
+      }
+      mesh.instanceMatrix.needsUpdate = true;
+    },
+  };
+};
+const addTrajectory = (parent, pts, { color = '#ffd84a', radius = 0.06, opacity = 0.85 } = {}) => {
+  const curve3 = new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p)));
+  const geo = new THREE.TubeGeometry(curve3, 32, radius, 6, false);
+  const mat = new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false });
+  const m = new THREE.Mesh(geo, mat); m.userData.ndSkip = true; parent.add(m); return m;
+};
+
 // ---------- sky ----------
 const skyU = { top: { value: new THREE.Color() }, hor: { value: new THREE.Color() }, sunDir: { value: new THREE.Vector3() }, sunCol: { value: new THREE.Color() }, sunSize: { value: 0 } };
 const sky = new THREE.Mesh(new THREE.SphereGeometry(1200, 32, 16), new THREE.ShaderMaterial({
