@@ -65,3 +65,11 @@ export const crowdMarch = (f, f0, count = 6, { x0 = -2.2, z0 = 0, dx = 0.85, dz 
   }
   return out;
 };
+/** Reference-calibrated lighting presets (from 2fps Ricks Clips study: lum_mean ~0.48, p2 ~0.12, p98 ~0.89). */
+export const RICKS_LIGHTS = {
+  day: { sky: '#9ecbff', ground: '#6d5e48', hemi: 0.95, sun: '#fff3d6', sunI: 2.1, az: 38, el: 46, fog: '#b9d8f4', fogNear: 45, fogFar: 520, skyTop: '#3e84d6', skyHor: '#cce5ff', sunDisc: '#fff7de', sunSize: 0.0025, sat: 1.15, gain: '#ffffff', lift: '#000000', vig: 0.20, waterDeep: '#245d7a', waterShal: '#4c93ad', glint: '#eef8ff' },
+  golden: { sky: '#ffb77a', ground: '#5e3d28', hemi: 0.85, sun: '#ffc078', sunI: 2.3, az: 22, el: 18, fog: '#e8a87c', fogNear: 38, fogFar: 460, skyTop: '#4c4678', skyHor: '#ffba82', sunDisc: '#ffe0a8', sunSize: 0.004, sat: 1.22, gain: '#fff4e6', lift: '#080402', vig: 0.24, waterDeep: '#2b4159', waterShal: '#6b6f7a', glint: '#ffe5bd' },
+  nightCamp: { sky: '#243a63', ground: '#2a1d14', hemi: 0.55, sun: '#9cb8e8', sunI: 0.9, az: -120, el: 34, fog: '#1c2a48', fogNear: 30, fogFar: 380, skyTop: '#0d152b', skyHor: '#253961', sunDisc: '#eef4ff', sunSize: 0.0032, sat: 1.10, gain: '#e8efff', lift: '#02040a', vig: 0.28, waterDeep: '#0d1d36', waterShal: '#1f3a5c', glint: '#b8d4ff' },
+  stormBlue: { sky: '#526885', ground: '#2e333b', hemi: 0.65, sun: '#b5cbe6', sunI: 1.0, az: -60, el: 40, fog: '#485970', fogNear: 25, fogFar: 320, skyTop: '#1d2738', skyHor: '#566880', sunDisc: '#000000', sunSize: 0, sat: 0.95, gain: '#e0ecff', lift: '#02050c', vig: 0.26, waterDeep: '#182536', waterShal: '#304359', glint: '#a0bad6' },
+  darbarTorch: { sky: '#8a583b', ground: '#4a2a1a', hemi: 0.78, sun: '#ffd399', sunI: 1.85, az: 55, el: 32, fog: '#6e452e', fogNear: 22, fogFar: 260, skyTop: '#2c1914', skyHor: '#8c5538', sunDisc: '#000000', sunSize: 0, sat: 1.18, gain: '#fff2de', lift: '#080302', vig: 0.25, waterDeep: '#261a14', waterShal: '#4a3222', glint: '#ffdca8' },
+};

@@ -122,7 +122,7 @@ Keep the engine sections: toon materials, ink contract, `add`/`tbox`, sky, light
 - `romanFront(p, outfitKey, opts)` draws on a `600x1000` design canvas with soles at `y=975`. The card is `2.25 m` tall, so `1 unit = 0.00225 m`.
 - Use or extend the built-in Indian historical `OUTFITS` (`dhoti_kurta`, `rajput_king`, `maratha_armor`, `mughal_courtier`, `scholar_monk`, `british_officer`, `village_artisan`) plus `turban` (pagdi/safa), `crown` (mukut), `tilak`, `sit: true` (seated on throne/bed/ledge), `sweat: true`, and `alpha` (ghosted flashback/crowd overlays in `actorsAt`).
 - Arm poses: `hang, spear, point, up, wave, hip, belly, temple (+swirl), lift, reach (+lift), cheek, shield, cross, thumb`.
-- Expressions: the `toon.ts` `FACE` set plus `snore, stubborn, squint`. Extend `FACE` for more.
+- Expressions: the `toon.ts` `FACE` set plus `snore, stubborn, squint, panic, angry, smug`. Extend `FACE` for more.
 - VFX cards: `fxZ`, `fxLeaf`, `fxDust`, `fxDrip`, `fxWood`, plus **`fxShockwave`**, **`fxSpark`**, and **`fxShine`**.
 - Rebuild after edits with `cat web/toonbase.js web/roman.js > web/toon.js` (or concatenate via Node/Python on Windows). Render a character test sheet before using new designs.
 - Billboards turn on yaw only, get a contact blob and an alpha-tested shadow, and are never inked by the world pass.

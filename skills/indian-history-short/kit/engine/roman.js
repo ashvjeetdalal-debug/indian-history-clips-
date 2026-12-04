@@ -1,6 +1,9 @@
 FACE.snore = { eye: ["dash", "dash"], brow: [0, -1], mouth: "o" };
 FACE.stubborn = { eye: ["lid", "lid"], brow: [4, -3], mouth: "frown" };
 FACE.squint = { eye: ["slit", "slit"], brow: [3, -2], mouth: "dash" };
+FACE.panic = { eye: ["wide", "wide"], brow: [-4, 2], mouth: "shock" };
+FACE.angry = { eye: ["narrow", "narrow"], brow: [6, -4], mouth: "grit" };
+FACE.smug = { eye: ["lid", "lid"], brow: [-2, 1], mouth: "grin" };
 
 // ---------------- Roman-era cast (our own designs), built on the Pen / blob / face helpers above ----------------
 const STEEL = "#aeb6bf", BRASS = "#d9a845", LEATHER = "#7a4a2a";

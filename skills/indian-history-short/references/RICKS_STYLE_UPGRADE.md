@@ -18,7 +18,7 @@ Derived from inspecting the 10 reference shorts (`50–67 s`, `30 fps`, `9:16`),
 - `addRain(parent, { x, y, z, w, h, d, count, speed })` — diagonal rain streaks; call `.update(f)`.
 - `addTrajectory(parent, pts, { color, radius, opacity })` — glowing projectile/ricochet beam.
 - `scope: true` in `camAt(f)` / `worldAt(f)` — circular spyglass/telescope vignette + crosshair.
-- `impactKick(f0, amp)`, `flashAt(f, f0, dur)`, `crowdMarch(f, f0, count, opts)` in `motion.js`.
+- `impactKick(f0, amp)`, `flashAt(f, f0, dur)`, `crowdMarch(f, f0, count, opts)`, and `RICKS_LIGHTS` (`day`, `golden`, `nightCamp`, `stormBlue`, `darbarTorch`) in `motion.js`.
 
 ## 3. New Procedural Textures (`kit/engine/paint.js`)
 - `sandstone(seed, hue, sat, lig)` — red/ochre Indian fort stone masonry.
