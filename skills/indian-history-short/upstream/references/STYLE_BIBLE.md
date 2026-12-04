@@ -44,7 +44,7 @@ Private study only. Videos: vids/ (720p, original EN audio), transcripts: tx/, p
   light shafts; all flat 2D cartoon sprites composited into the 3D scene.
 
 ## Ricks Clips Reference Study (10 New Shorts: `ricks01`–`ricks10`)
-- Added 10 contact sheets (`references/sheets/ricks01_sheet.jpg`–`ricks10_sheet.jpg`) and 30 keyframes (`references/frames/ricks01_f1.jpg`–`ricks10_f3.jpg`), `30 fps`, `53.4–71.3 s` (`720x1280` & `1080x1920`).
+- Added 10 `2 fps` contact sheets (`references/sheets/ricks01_2fps_sheet.jpg`–`ricks10_2fps_sheet.jpg`, `1,250` frames total) and 30 keyframes (`references/frames/ricks01_f1.jpg`–`ricks10_f3.jpg`), `30 fps`, `53.4–71.3 s` (`720x1280` & `1080x1920`).
 - **Key upgrades extracted & implemented in `kit/engine/` & `kit/tools/`:**
   - **Atmosphere & Weather (`main.js`)**: Instanced swaying grass (`addGrassPatch`), warm volumetric sunbeams (`addSunBeam`), campfire glow + rising smoke (`addCampfire`), diagonal rain streaks (`addRain`), and glowing projectile/ricochet paths (`addTrajectory`).
   - **Surface Painters (`paint.js`)**: `sandstone`, `cobble`, `carpet`, `tentFabric`, and underground cutaway `strata` for tunnels/baolis.
